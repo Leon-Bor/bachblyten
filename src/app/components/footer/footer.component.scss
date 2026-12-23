@@ -60,6 +60,17 @@
   padding-top: 12px;
 }
 
+.meta-row a {
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.meta-row a:hover {
+  color: var(--accent-cold);
+}
+
 @media (max-width: 768px) {
   .footer {
     padding-inline: 18px;
