@@ -36,12 +36,14 @@ export class BackgroundComponent implements AfterViewInit, OnDestroy, OnChanges 
   private wieselTween?: gsap.core.Tween;
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return; // Prerendering
     this.setupClouds();
     this.setupWiesel();
     this.setupSunAnimation();
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    if (typeof window === 'undefined') return; // Prerendering
     if (changes['mode'] && !changes['mode'].firstChange) {
       this.resetSunAnimation();
       this.setupSunAnimation();
@@ -55,7 +57,7 @@ export class BackgroundComponent implements AfterViewInit, OnDestroy, OnChanges 
   }
 
   protected isMobile(): boolean {
-    return window.innerWidth <= 600;
+    return typeof window !== 'undefined' && window.innerWidth <= 600;
   }
 
   private setupSunAnimation(): void {

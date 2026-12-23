@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { PhotoCollageComponent } from '../../components/photo-collage/photo-collage.component';
 import { trackMetaEvent } from '../../shared/meta-pixel';
@@ -29,7 +29,7 @@ interface InstagramFeed {
 @Component({
   selector: 'app-gallery',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, PhotoCollageComponent],
+  imports: [CommonModule, PhotoCollageComponent],
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.scss',
 })

@@ -41,6 +41,19 @@ jobs:
       - name: Add SPA fallback (404 -> index.html)
         run: cp dist/bachblyten/browser/index.html dist/bachblyten/browser/404.html
 
+      # /faq/index.html allein würde /faq per 301 auf /faq/ umleiten; faq.html liefert direkt 200
+      - name: Serve prerendered pages without trailing slash
+        working-directory: dist/bachblyten/browser
+        run: find . -mindepth 2 -name index.html | while read -r f; do cp "$f" "$(dirname "$f").html"; done
+
+      - name: Check that every sitemap URL is prerendered with its own canonical
+        working-directory: dist/bachblyten/browser
+        run: |
+          sed -n 's|.*<loc>https://bachblyten-festival.com/\(.*\)</loc>.*|\1|p' sitemap.xml | while read -r page; do
+            grep -q "rel=\"canonical\" href=\"https://bachblyten-festival.com/$page\"" "${page:-index}.html" \
+              || { echo "::error::/$page fehlt oder hat falsche Canonical"; exit 1; }
+          done
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -71,6 +71,7 @@ export class LineupPinboardComponent implements AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return; // Prerendering
     // sway pivots at the pin (top), flip rotates around the card's own centre
     gsap.set(this.swayRef.map((e) => e.nativeElement), { transformOrigin: '50% 0%' });
     gsap.set(this.swingRef.map((e) => e.nativeElement), { transformOrigin: '50% 50%' });
@@ -79,6 +80,7 @@ export class LineupPinboardComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (typeof window === 'undefined') return; // Prerendering
     this.destroyed = true;
     this.swapTimers.forEach((t) => window.clearTimeout(t));
     this.idleTweens.forEach((tween) => tween.kill());

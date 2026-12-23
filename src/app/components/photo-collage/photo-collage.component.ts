@@ -265,10 +265,12 @@ export class PhotoCollageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    if (typeof window === 'undefined') return; // Prerendering
     this.updateIsMobile();
   }
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return; // Prerendering
     this.startAutoScroll();
   }
 

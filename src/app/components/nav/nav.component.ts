@@ -31,6 +31,7 @@ export class NavComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
+    if (typeof window === 'undefined') return; // Prerendering
     this.updateScrollState();
   }
 
